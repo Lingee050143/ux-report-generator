@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+  
+  --color-primary-50: #E6F3F0;
+  --color-primary-100: #BFE1D9;
+  --color-primary-200: #8FAFA8; /* Secondary */
+  --color-primary-300: #5AA192;
+  --color-primary-500: #1F8F77; /* Primary */
+  --color-primary-600: #197561;
+  --color-primary-700: #145E4E;
+  
+  --color-text-main: #1C1C1C;
+  --color-text-muted: #7A7A7A;
+  --color-bg-base: #F5F6F4;
+  --color-card-base: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg-base);
+  color: var(--color-text-main);
+  min-height: 100vh;
+  overflow-y: auto;
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Spacing System */
+.typography h1 {
+  font-size: 40px;
+  padding-top: 16px;
+  padding-bottom: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.typography h2 {
+  font-size: 28px;
+  padding-top: 12px;
+  padding-bottom: 10px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.typography h3 {
+  font-size: 22px;
+  padding-top: 10px;
+  padding-bottom: 8px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.typography p {
+  font-size: 16px;
+  line-height: 1.6;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.typography li {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  font-size: 16px;
+}
+
+.typography section {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+.card-krds, .card {
+  background: var(--color-card-base);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+#report-preview {
+  padding: 48px !important;
+}
+
+.large-text-input {
+  min-height: 240px;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #D9D9D9;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-y: auto;
+  resize: vertical;
+}
+
+.report-preview {
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.bg-grid-pattern {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(229, 231, 235, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 231, 235, 0.5) 1px, transparent 1px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Report print styles */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: #1C1C1C; margin: 0; padding: 0; }
+  
+  /* Print friendly cards */
+  .card-krds { 
+    box-shadow: none !important; 
+    border: 1px solid #e5e7eb; 
+    page-break-inside: avoid;
+    margin-bottom: 24px;
+    padding: 24px !important;
+  }
+  
+  /* Force typography styles */
+  .h1-krds { font-size: 32px !important; margin-bottom: 16px !important; }
+  .h2-krds { font-size: 24px !important; margin-bottom: 16px !important; }
+  
+  /* Ensure backgrounds print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  .bg-grid-pattern {
+    background-image: none !important;
+  }
+
+  ::-webkit-scrollbar { display: none; }
+}
